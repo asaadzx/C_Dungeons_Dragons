@@ -69,9 +69,21 @@ class Student(db.Model):
     facebook = db.Column(db.String(300), nullable=False, default="")
     instagram = db.Column(db.String(300), nullable=False, default="")
     phone = db.Column(db.String(50), nullable=False, default="")
-    email = db.Column(db.String(200), nullable=False, default="")
+    email = db.Column(db.String(200), nullable=False, default="", index=True)
+    kosen_id = db.Column(db.String(50), unique=True, nullable=True, index=True)
+    password_hash = db.Column(db.String(255), nullable=True)
     # Inactive students stay in the database but are hidden from the app.
     active = db.Column(db.Boolean, nullable=False, default=True)
+
+    def set_password(self, password):
+        """Hash and store the student's password."""
+        self.password_hash = generate_password_hash(password)
+
+    def check_password(self, password):
+        """Return True for a valid student password."""
+        if not self.password_hash:
+            return False
+        return check_password_hash(self.password_hash, password)
 
     # Deleting a student also deletes their attendance rows.
     records = db.relationship(

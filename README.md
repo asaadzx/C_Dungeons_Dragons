@@ -14,6 +14,7 @@ code, and ask before adding a new library or a new public data field.
 - Python / Flask app factory with blueprints
 - SQLAlchemy + Flask-Migrate
 - Flask-Login for staff login
+- Student sign-up and login using the class roster
 - Flask-WTF for CSRF protection
 - PostgreSQL/Neon in production, SQLite locally
 - NES.css pixel UI, vendored locally
@@ -27,7 +28,7 @@ app/
 ├── config.py          environment-driven settings
 ├── models.py          database models
 ├── security.py        safe URL and media helpers
-├── auth/              staff login/logout
+├── auth/              staff and student account routes
 ├── hub/               public bulletin, directory, events, calendar
 ├── attendance/        daily checklist, weekly report, PNG/Excel/CSV exports
 ├── admin/             staff management panel
@@ -167,6 +168,11 @@ psql "$DATABASE_URL" < "$BACKUP"
 ```
 
 Back up regularly. A free database is not a backup.
+
+## Roadmap and student contributions
+
+Before starting work, read [TODO.md](TODO.md). It contains prioritized fixes,
+features, acceptance criteria, and suggested tasks for classmates.
 
 ## More docs
 

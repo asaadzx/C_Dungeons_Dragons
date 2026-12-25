@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Student Sign Up</h2>
+<section class="nes-container is-rounded" style="max-width: 480px;">
+  <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="kosen_id">KOSEN ID</label>
+    <input class="nes-input" id="kosen_id" name="kosen_id" required autofocus>
+    <label for="email" class="mt-1">Roster Email</label>
+    <input class="nes-input" id="email" name="email" type="email" required>
+    <label for="password" class="mt-1">Password</label>
+    <input class="nes-input" id="password" name="password" type="password" minlength="8" required>
+    <label for="confirm_password" class="mt-1">Confirm Password</label>
+    <input class="nes-input" id="confirm_password" name="confirm_password" type="password" minlength="8" required>
+    <button class="nes-btn is-primary mt-1" type="submit">Create Account</button>
+  </form>
+  <p class="mt-1"><a href="{{ url_for('auth.student_login') }}">Already registered? Log in</a></p>
+</section>
+{% endblock %}

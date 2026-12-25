@@ -13,6 +13,7 @@
 # ---------------------------------------------------------------------------
 
 import calendar
+import random
 import re
 from datetime import date, datetime
 
@@ -36,8 +37,9 @@ from ..models import (
 
 
 def _random_row(model):
-    """Return one random row from a table (used for the KOSEN Spotlight)."""
-    return model.query.order_by(db.func.random()).first()
+    """Return one random row on both SQLite and PostgreSQL."""
+    rows = model.query.all()
+    return random.choice(rows) if rows else None
 
 
 def _events_with_requests():

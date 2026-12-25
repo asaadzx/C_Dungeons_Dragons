@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var closeMenu = function () {
       menu.hidden = true;
       toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open navigation menu");
     };
 
     toggle.addEventListener("click", function (event) {
@@ -30,6 +31,10 @@ document.addEventListener("DOMContentLoaded", function () {
       var willOpen = menu.hidden;
       menu.hidden = !willOpen;
       toggle.setAttribute("aria-expanded", String(willOpen));
+      toggle.setAttribute(
+        "aria-label",
+        willOpen ? "Close navigation menu" : "Open navigation menu"
+      );
     });
 
     // Close when clicking anywhere outside the menu.
