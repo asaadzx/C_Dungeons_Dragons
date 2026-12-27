@@ -80,30 +80,6 @@ p, li, label, td, th {
 a { color: #BE1A1A; }
 a:hover { color: #D0311E; }
 
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-    outline: 3px solid #212529;
-    outline-offset: 3px;
-}
-
-.skip-link {
-    position: absolute;
-    left: 0.75rem;
-    top: -10rem;
-    z-index: 1000;
-    padding: 0.75rem 1rem;
-    background: #ffffff;
-    border: 3px solid #212529;
-    color: #212529;
-}
-
-.skip-link:focus {
-    top: 0.75rem;
-}
-
 /* Layout container */
 .container {
     max-width: 1100px;

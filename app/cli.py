@@ -46,17 +46,11 @@ def seed_roster():
     for row in roster:
         student = Student.query.filter_by(name_en=row["en"]).first()
         if student is None:
-            student = Student(
-                id=row["id"],
-                name_en=row["en"],
-                name_ar=row.get("ar", ""),
-                kosen_id=str(row["id"]),
-            )
+            student = Student(name_en=row["en"], name_ar=row.get("ar", ""))
             db.session.add(student)
             created += 1
         else:
             student.name_ar = row.get("ar", student.name_ar)
-            student.kosen_id = str(row["id"])
             student.active = True
     db.session.commit()
     click.echo(f"Roster ready: {len(roster)} students, {created} created.")

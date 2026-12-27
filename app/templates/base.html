@@ -14,7 +14,7 @@
 <head>
     <meta charset="UTF-8">
     <!-- Makes the layout scale correctly on phones and tablets. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>C! Dungeons &amp; Dragons - {{ t('app.title') }}</title>
 
     <!-- Browser tab icon (generated from docs/Logo/Logo.png). -->
@@ -31,8 +31,6 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-
-    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- ======================= TOP BRAND BAR + NAV ======================= -->
     <header class="site-header">
@@ -53,8 +51,7 @@
                 <a href="{{ url_for('hub.schedule') }}" class="nes-btn is-error">{{ t('nav.calendar') }}</a>
 
                 <button class="nes-btn menu-toggle" type="button" id="menu-toggle"
-                        aria-expanded="false" aria-controls="nav-more"
-                        aria-label="Open navigation menu">&#9776; Menu</button>
+                        aria-expanded="false" aria-controls="nav-more">&#9776; Menu</button>
 
                 <div class="nav-more" id="nav-more" hidden>
                     <a href="{{ url_for('hub.directory') }}" class="nes-btn is-warning">{{ t('nav.directory') }}</a>
@@ -70,7 +67,6 @@
                         <button class="nes-btn" type="submit">{{ t('nav.logout') }}</button>
                     </form>
                     {% else %}
-                    <a href="{{ url_for('auth.student_login') }}" class="nes-btn is-primary">Student Login</a>
                     <a href="{{ url_for('auth.login') }}" class="nes-btn">{{ t('nav.login') }}</a>
                     {% endif %}
                     <!-- Language toggle: switches between English and Arabic (RTL). -->
@@ -81,7 +77,7 @@
     </header>
 
     <!-- ========================= PAGE CONTENT ========================= -->
-    <main class="container" id="main-content" tabindex="-1">
+    <main class="container">
 
         <!-- ==================== FLASH MESSAGES ====================
              Short one-time messages (e.g. "Event added!") sent from app.py
